@@ -138,16 +138,26 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--cyan); outline-
 /* ===== PENJELASAN & TENTANG ===== */
 html { scroll-behavior: smooth; }
 .info { margin-top: 40px; scroll-margin-top: 90px; }
+.info:first-child { margin: 0 0 32px; }
 .info h2 { margin-bottom: 14px; border-left: 4px solid var(--cyan); padding-left: 12px; }
 .info > p { color: var(--muted); line-height: 1.7; max-width: 75ch; }
-.kartu-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.pengantar { margin-bottom: 24px; }
+.kartu-grid { display: grid; gap: 22px; grid-template-columns: repeat(3, 1fr); }
 .kartu {
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: 14px; padding: 20px; transition: .2s;
+  border-radius: 14px; padding: 26px; transition: .2s;
 }
 .kartu:hover { border-color: var(--cyan); transform: translateY(-4px); }
-.kartu h3 { color: var(--cyan); margin-bottom: 8px; font-size: 1.05rem; }
-.kartu p { color: var(--muted); line-height: 1.6; }
+.nomor {
+  display: inline-grid; place-items: center; width: 40px; height: 40px;
+  border-radius: 10px; font-weight: 700;
+  color: var(--cyan); background: var(--surface-2);
+}
+.kartu h3 { margin: 18px 0 10px; font-size: 1.15rem; line-height: 1.4; }
+.kartu p { color: var(--muted); line-height: 1.75; margin-top: 10px; font-size: .95rem; }
+.kartu p strong { color: var(--text); }
+@media (max-width: 1000px) { .kartu-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 680px)  { .kartu-grid { grid-template-columns: 1fr; } }
 
 /* ===== FOOTER ===== */
 footer { margin-top: 24px; background: var(--surface); border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
@@ -171,3 +181,7 @@ footer a:hover { color: var(--cyan); }
   .menu a { padding: 8px 12px; }
   .navbar, .container, .footer-isi { padding-left: 14px; padding-right: 14px; }
 }
+
+/* ===== TOMBOL PENJELASAN ===== */
+.tab-grup { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 20px; }
+.tab { padding: 12px 22px; font-size: 1rem; font-weight: 600; }

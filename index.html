@@ -18,11 +18,19 @@
     <nav class="menu" aria-label="Halaman dashboard">
       <a href="index.html" class="active" aria-current="page">Pendapatan</a>
       <a href="dashboard2.html">Reservasi</a>
-      <a href="index.html#tentang">Tentang</a>
+      <a href="#grafik">Penjelasan Grafik</a>
     </nav>
   </header>
 
   <main class="container">
+    <!-- ===== TENTANG PROYEK ===== -->
+    <section class="info" id="tentang">
+      <h2>Tentang Proyek</h2>
+      <p>Proyek UAS Visualisasi Data oleh <strong>Kelompok 1</strong>. Website ini menampilkan
+      dua dashboard Tableau interaktif tentang data hotel, yaitu analisis pendapatan dan
+      analisis reservasi, agar informasi lebih mudah dibaca dan dibandingkan.</p>
+    </section>
+
     <!-- ===== JUDUL HALAMAN (diisi dari config.js) ===== -->
     <section class="heading">
       <h1 id="judul">Analisis Pendapatan Hotel</h1>
@@ -54,18 +62,16 @@
     </section>
 
     <!-- ===== PENJELASAN GRAFIK (isinya dari config.js) ===== -->
-    <section class="info">
-      <h2>Penjelasan Grafik</h2>
+    <section class="info" id="grafik">
+      <h2>Keterangan dan Analisis Insight</h2>
+      <p class="pengantar">Pilih salah satu tombol untuk melihat keterangan dan insight lima grafik pada dashboard.</p>
+      <div class="tab-grup">
+        <button type="button" class="btn tab" data-jenis="pendapatan" aria-expanded="false">Penjelasan Grafik Pendapatan</button>
+        <button type="button" class="btn tab" data-jenis="reservasi" aria-expanded="false">Penjelasan Grafik Reservasi</button>
+      </div>
       <div class="kartu-grid" id="daftarGrafik"></div>
     </section>
 
-    <!-- ===== TENTANG PROYEK ===== -->
-    <section class="info" id="tentang">
-      <h2>Tentang Proyek</h2>
-      <p>Proyek UAS Visualisasi Data oleh <strong>Kelompok 1</strong>. Website ini menampilkan
-      dua dashboard Tableau interaktif tentang data hotel, yaitu analisis pendapatan dan
-      analisis reservasi, agar informasi lebih mudah dibaca dan dibandingkan.</p>
-    </section>
   </main>
 
   <footer>
@@ -77,7 +83,7 @@
       <nav aria-label="Menu bawah">
         <a href="index.html">Pendapatan</a>
         <a href="dashboard2.html">Reservasi</a>
-        <a href="index.html#tentang">Tentang Proyek</a>
+        <a href="#grafik">Penjelasan Grafik</a>
       </nav>
     </div>
     <p class="hak">&copy; 2026 Kelompok 1. Dibuat dengan HTML, CSS, JavaScript &amp; Tableau Public.</p>
@@ -85,6 +91,7 @@
 
   <!-- config.js harus dimuat lebih dulu daripada app.js -->
   <script src="js/config.js"></script>
+  <script src="js/penjelasan.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

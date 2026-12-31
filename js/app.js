@@ -21,16 +21,40 @@ const btnBuka  = document.getElementById("btnBuka");
 document.getElementById("judul").textContent = data.judul;
 document.getElementById("deskripsi").textContent = data.deskripsi;
 
-// Buat satu kartu untuk setiap grafik
-data.grafik.forEach((g) => {
-  const kartu = document.createElement("article");
-  kartu.className = "kartu";
-  const judul = document.createElement("h3");
-  const isi = document.createElement("p");
-  judul.textContent = g.nama;
-  isi.textContent = g.penjelasan;
-  kartu.append(judul, isi);
-  document.getElementById("daftarGrafik").appendChild(kartu);
+// Penjelasan grafik: kartu muncul setelah tombol diklik
+const daftarGrafik = document.getElementById("daftarGrafik");
+const tombolTab = document.querySelectorAll(".tab");
+
+function tampilkanPenjelasan(jenis) {
+  daftarGrafik.innerHTML = "";
+  PENJELASAN[jenis].forEach((g, i) => {
+    const kartu = document.createElement("article");
+    kartu.className = "kartu";
+    kartu.innerHTML = `
+      <span class="nomor">${String(i + 1).padStart(2, "0")}</span>
+      <h3>${g.judul}</h3>
+      <p><strong>Keterangan:</strong> ${g.keterangan}</p>
+      <p><strong>Insight:</strong> ${g.insight}</p>`;
+    daftarGrafik.appendChild(kartu);
+  });
+}
+
+tombolTab.forEach((tombol) => {
+  tombol.addEventListener("click", () => {
+    const sudahAktif = tombol.classList.contains("active");
+    tombolTab.forEach((t) => {
+      t.classList.remove("active");
+      t.setAttribute("aria-expanded", "false");
+    });
+    // Klik tombol yang sama sekali lagi = tutup
+    if (sudahAktif) {
+      daftarGrafik.innerHTML = "";
+      return;
+    }
+    tombol.classList.add("active");
+    tombol.setAttribute("aria-expanded", "true");
+    tampilkanPenjelasan(tombol.dataset.jenis);
+  });
 });
 
 let mode = "pas";   // "pas" = diperkecil sesuai layar, "asli" = 100%

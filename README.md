@@ -15,6 +15,7 @@ Perlu koneksi internet karena dashboard dimuat dari Tableau Public.
 | `dashboard2.html` | Halaman Dashboard 2 |
 | `css/style.css` | Warna dan tampilan |
 | `js/config.js` | Judul, link, dan ukuran dashboard |
+| `js/penjelasan.js` | Teks penjelasan grafik |
 | `js/app.js` | Menampilkan dashboard dan fungsi tombol |
 
 ## Mengganti dashboard
@@ -29,9 +30,9 @@ Lihat kode embed dari Tableau:
 Sesuaikan juga `judul`, `deskripsi`, `lebar`, dan `tinggi`
 (ambil dari `width` dan `height` di kode embed, tinggi ditambah 27).
 
-## Mengisi penjelasan grafik
-Di `js/config.js`, ubah `nama` dan `penjelasan` pada daftar `grafik`.
-Teks "Tentang Proyek" ada di bagian bawah `index.html`.
+## Mengubah penjelasan grafik
+Teksnya ada di `js/penjelasan.js`.
+Teks "Tentang Proyek" ada di bagian atas `index.html`.
 
 ## Tombol
 - **Pas Layar / Ukuran Asli**: mengatur skala dashboard
