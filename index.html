@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analisis Pendapatan Hotel | Dashboard Hotel</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- data-dashboard menentukan dashboard mana yang dibaca dari js/config.js -->
+<body data-dashboard="dashboard1">
+
+  <!-- ===== NAVIGASI ATAS ===== -->
+  <header class="navbar">
+    <a class="brand" href="index.html">
+      <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Dashboard Hotel</span>
+    </a>
+    <nav class="menu" aria-label="Halaman dashboard">
+      <a href="index.html" class="active" aria-current="page">Pendapatan</a>
+      <a href="dashboard2.html">Reservasi</a>
+      <a href="index.html#tentang">Tentang Proyek</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ===== JUDUL HALAMAN (diisi dari config.js) ===== -->
+    <section class="heading">
+      <h1 id="judul">Analisis Pendapatan Hotel</h1>
+      <p id="deskripsi"></p>
+    </section>
+
+    <!-- ===== PANEL DASHBOARD ===== -->
+    <section class="panel" id="panel">
+      <div class="toolbar">
+        <div class="group" role="group" aria-label="Mode tampilan">
+          <button type="button" id="btnPas" class="btn active">Pas Layar</button>
+          <button type="button" id="btnAsli" class="btn">Ukuran Asli</button>
+        </div>
+        <div class="group">
+          <button type="button" id="btnReset" class="btn" title="Tombol R">&#8635; Reset</button>
+          <button type="button" id="btnPenuh" class="btn" title="Tombol F">&#9974; Layar Penuh</button>
+          <a id="btnBuka" class="btn primary" target="_blank" rel="noopener">Buka di Tableau &#8599;</a>
+        </div>
+      </div>
+
+      <!-- Area tempat dashboard Tableau ditampilkan -->
+      <div class="viewport" id="viewport">
+        <div class="stage" id="stage"></div>
+        <div class="loader" id="loader">
+          <div class="spinner"></div>
+          <p>Memuat dashboard...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PENJELASAN GRAFIK (isinya dari config.js) ===== -->
+    <section class="info">
+      <h2>Penjelasan Grafik</h2>
+      <div class="kartu-grid" id="daftarGrafik"></div>
+    </section>
+
+    <!-- ===== TENTANG PROYEK ===== -->
+    <section class="info" id="tentang">
+      <h2>Tentang Proyek</h2>
+      <p>Proyek UAS Visualisasi Data oleh <strong>Kelompok 1</strong>. Website ini menampilkan
+      dua dashboard Tableau interaktif tentang data hotel, yaitu analisis pendapatan dan
+      analisis reservasi, agar informasi lebih mudah dibaca dan dibandingkan.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-isi">
+      <div>
+        <strong>Dashboard Hotel</strong>
+        <p>Proyek UAS Visualisasi Data &middot; Kelompok 1</p>
+      </div>
+      <nav aria-label="Menu bawah">
+        <a href="index.html">Pendapatan</a>
+        <a href="dashboard2.html">Reservasi</a>
+        <a href="index.html#tentang">Tentang Proyek</a>
+      </nav>
+    </div>
+    <p class="hak">&copy; 2026 Kelompok 1. Dibuat dengan HTML, CSS, JavaScript &amp; Tableau Public.</p>
+  </footer>
+
+  <!-- config.js harus dimuat lebih dulu daripada app.js -->
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
